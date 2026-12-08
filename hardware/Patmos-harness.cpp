@@ -58,7 +58,6 @@ typedef uint64_t val_t;
       CORE_FIELD(root, n, fetch__DOT__pcReg) = -1; \
       CORE_FIELD(root, n, fetch__DOT__pc_next) = -1; \
       CORE_FIELD(root, n, icache__DOT__repl__DOT__hitReg) = 0; \
-      CORE_FIELD(root, n, icache__DOT__repl__DOT__hitNext) = 0; \
     ) \
     CORE_FIELD(root, n, fetch__DOT__relBaseReg) = 0; \
     CORE_FIELD(root, n, fetch__DOT__relocReg) = base - 1; \
