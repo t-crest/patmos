@@ -36,6 +36,14 @@ NOTES ON STUFF MISSING FROM THE OLD EMULATOR
 
 typedef uint64_t val_t;
 
+#ifdef PATMOS_VERILATOR_PUBLIC
+// --public-flat-rw removes Verilator's private-member prefixes from these fields.
+#define __PVT__enableReg enableReg
+#define __PVT__icache__DOT__ctrl__DOT__callRetBaseReg icache__DOT__ctrl__DOT__callRetBaseReg
+#define __PVT__memory__DOT__memReg_mem_brcf memory__DOT__memReg_mem_brcf
+#define __PVT__memory__DOT__memReg_mem_ret memory__DOT__memReg_mem_ret
+#endif
+
 #ifdef ICACHE_METHOD
 #define ICACHE_METHOD_ONLY(x) x
 #else
@@ -43,8 +51,13 @@ typedef uint64_t val_t;
 #endif
 
 #if CORE_COUNT > 1
+#ifdef PATMOS_VERILATOR_PUBLIC
+#define CORE_FIELD_IMPL(root, n, field) \
+  ((root)->__PVT__Patmos__DOT__cores_##n)->field
+#else
 #define CORE_FIELD_IMPL(root, n, field) \
   ((root)->__PVT__Patmos__DOT__cores_##n)->__PVT__##field
+#endif
 #else
 #define CORE_FIELD_IMPL(root, n, field) \
   (root)->Patmos__DOT__cores_##n##__DOT__##field

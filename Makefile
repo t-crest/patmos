@@ -125,9 +125,10 @@ emulator:
 	$(MAKE) -C hardware HWBUILDDIR=$(HWBUILDDIR) verilog BOOTAPP=$(BOOTAPP) BOARD=$(BOARD) GENEMU=true
 	-cd $(HWBUILDDIR) && verilator --cc --exe \
 		-LDFLAGS "$(LIBELF_LDFLAGS)" \
-		-CFLAGS "$(LIBELF_CFLAGS) -Wno-undefined-bool-conversion -O3" \
+		-CFLAGS "$(LIBELF_CFLAGS) -DPATMOS_VERILATOR_PUBLIC -Wno-undefined-bool-conversion -O3" \
 		--top-module Patmos \
 		-Mdir . \
+		--public-flat-rw \
 		--trace-fst \
 		-Wno-MULTIDRIVEN \
 		Patmos.v ../Patmos-harness.cpp
